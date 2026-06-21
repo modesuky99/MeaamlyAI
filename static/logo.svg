@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#667eea"/>
+      <stop offset="100%" stop-color="#764ba2"/>
+    </linearGradient>
+    <linearGradient id="brain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="230" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+  <circle cx="256" cy="256" r="210" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+  <!-- Decorative rings -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="8 8"/>
+  <!-- Brain icon -->
+  <g transform="translate(256,246)" filter="url(#glow)">
+    <!-- Brain shape -->
+    <path d="M0-60 C30-60 55-45 65-25 C75-5 70 15 60 30 C50 45 35 55 20 60 C10 63 0 58 0 50 C0 58 -10 63 -20 60 C-35 55 -50 45 -60 30 C-70 15 -75-5 -65-25 C-55-45 -30-60 0-60Z" 
+          fill="url(#brain)" opacity="0.95"/>
+    <!-- Brain middle line -->
+    <path d="M0-55 L0 55" stroke="#667eea" stroke-width="2" opacity="0.3"/>
+    <!-- Brain left lines -->
+    <path d="M-10-40 C-25-35 -40-20 -45-5" stroke="#667eea" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M-10-20 C-30-15 -50 0 -55 20" stroke="#667eea" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M-8 10 C-25 15 -40 30 -45 45" stroke="#667eea" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <!-- Brain right lines -->
+    <path d="M10-40 C25-35 40-20 45-5" stroke="#764ba2" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M10-20 C30-15 50 0 55 20" stroke="#764ba2" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M8 10 C25 15 40 30 45 45" stroke="#764ba2" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <!-- Brain dots / neurons -->
+    <circle cx="-25" cy="-25" r="4" fill="rgba(102,126,234,0.3)"/>
+    <circle cx="25" cy="-25" r="4" fill="rgba(118,75,162,0.3)"/>
+    <circle cx="-35" cy="10" r="3" fill="rgba(102,126,234,0.3)"/>
+    <circle cx="35" cy="10" r="3" fill="rgba(118,75,162,0.3)"/>
+    <circle cx="-20" cy="35" r="3" fill="rgba(102,126,234,0.3)"/>
+    <circle cx="20" cy="35" r="3" fill="rgba(118,75,162,0.3)"/>
+  </g>
+  <!-- AI text -->
+  <text x="256" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white" opacity="0.9">meaamly AI</text>
+  <text x="256" y="395" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">OPENCODE • BIG PICKLE</text>
+  <!-- Stars -->
+  <circle cx="100" cy="100" r="2" fill="white" opacity="0.6"/>
+  <circle cx="400" cy="80" r="2.5" fill="white" opacity="0.5"/>
+  <circle cx="420" cy="180" r="1.5" fill="white" opacity="0.4"/>
+  <circle cx="80" cy="200" r="1.5" fill="white" opacity="0.5"/>
+  <circle cx="380" cy="380" r="2" fill="white" opacity="0.3"/>
+  <circle cx="120" cy="400" r="1.5" fill="white" opacity="0.4"/>
+</svg>

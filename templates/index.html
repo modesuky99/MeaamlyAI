@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="{{ LANG }}" dir="{% if LANG == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>meaamly AI - منصة الذكاء الاصطناعي</title>
+  <link rel="icon" href="/static/logo.svg?v={{ APP_VERSION }}" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/style.css?v={{ APP_VERSION }}">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+  </div>
+  <div class="particles"></div>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="login-container">
+      <div class="login-card">
+        <div class="login-logo">
+          <img src="/static/images/meaamly.png" alt="meaamly AI" class="login-logo-img">
+          <h1 class="glow-text">meaamly AI</h1>
+          <p data-i18n="login_subtitle">منصة الذكاء الاصطناعي المتطورة</p>
+        </div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email" data-i18n="email_label">البريد الإلكتروني</label>
+            <input type="email" id="email" placeholder="example@email.com" required>
+          </div>
+          <div class="form-group">
+            <label for="password" data-i18n="password_label">كلمة المرور</label>
+            <div class="password-wrapper">
+              <input type="password" id="password" placeholder="••••••••" required>
+              <button type="button" class="toggle-password">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="login-btn" data-i18n="login_btn">تسجيل الدخول</button>
+          <div id="loginError" class="login-error"></div>
+        </form>
+        <div class="login-footer">
+          <span data-i18n="no_account">ليس لديك حساب؟</span> <a href="#" data-i18n="contact_us">تواصل معنا</a>
+        </div>
+      </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <img src="/static/images/meaamly.png" alt="meaamly AI" class="sidebar-logo">
+        <h2 class="glow-text">meaamly AI</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-item active" id="chatNavBtn" href="#">
+          <span class="icon">💬</span>
+          <span data-i18n="chat">المحادثة</span>
+        </a>
+        <a class="nav-item" id="newChatBtn" href="#" style="cursor:pointer">
+          <span class="icon">✨</span>
+          <span data-i18n="new_chat">محادثة جديدة</span>
+        </a>
+        <a class="nav-item" id="modelsNavBtn" href="#">
+          <span class="icon">🧠</span>
+          <span data-i18n="models">الموديلات</span>
+        </a>
+        <a class="nav-item" id="adminNavBtn" href="#" style="display:none">
+          <span class="icon">🛡️</span>
+          <span data-i18n="admin">لوحة التحكم</span>
+        </a>
+        <a class="nav-item" id="settingsNavBtn" href="#">
+          <span class="icon">⚙️</span>
+          <span data-i18n="settings">الإعدادات</span>
+        </a>
+        <a class="nav-item" id="langToggleBtn" href="#" style="cursor:pointer">
+          <span class="icon">🌐</span>
+          <span data-i18n="lang_btn">{{ 'English' if LANG == 'en' else 'English' }}</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="user-avatar" id="userAvatar">M</div>
+          <div class="user-details">
+            <div class="user-name" id="userName">مستخدم</div>
+            <div class="user-email" id="userEmailDisplay">user@email.com</div>
+          </div>
+          <button class="logout-btn" id="logoutBtn" title="تسجيل الخروج">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="main-header">
+        <h1 id="mainTitle">🧠 المحادثة مع meaamly AI</h1>
+        <div style="display:flex;align-items:center;gap:15px;flex-wrap:wrap">
+          <!-- Model Selector -->
+          <div class="model-selector" id="modelSelector">
+            <button class="model-selector-btn" id="modelSelectorBtn">
+              <span id="modelSelectorIcon">🧠</span>
+              <span id="modelSelectorName">meaamly AI</span>
+              <span class="model-arrow">▼</span>
+            </button>
+        <div class="model-dropdown" id="modelDropdown">
+          <div class="model-dropdown-header" data-i18n="select_model">اختر الموديل</div>
+              <div id="modelList">
+                <div class="model-loading">جاري تحميل الموديلات...</div>
+              </div>
+            </div>
+          </div>
+          <div class="status">
+          <span class="status-dot"></span>
+          <span data-i18n="connected">متصل</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Chat Area -->
+      <div class="chat-area" id="chatMessages">
+        <div class="welcome-screen" id="welcomeScreen">
+          <img src="/static/images/meaamly.png" alt="meaamly AI" class="welcome-logo">
+          <h2 class="glow-text">meaamly AI 🧠</h2>
+          <p data-i18n="welcome_desc">أنا مساعدك الذكي <strong>meaamly AI</strong>، المدمج مع أحدث تقنيات AI. يمكنني مساعدتك في البرمجة، التحليل، الإجابة على أسئلتك، والمزيد!</p>
+          <div class="suggestion-chips">
+            <button class="suggestion-chip">اكتب كود Python لآلة حاسبة</button>
+            <button class="suggestion-chip">أنشئ صفحة HTML/CSS جميلة</button>
+            <button class="suggestion-chip">ما هو meaamly AI؟</button>
+            <button class="suggestion-chip">حلل هذا الكود: print('hello')</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Panel -->
+      <div class="admin-panel" id="adminPanel">
+        <h2 data-i18n="admin_panel">🛡️ لوحة التحكم</h2>
+        <p data-i18n="admin_desc">إدارة المستخدمين والنظام</p>
+        <div id="adminMessages"></div>
+
+        <!-- Password Change -->
+        <div class="admin-section">
+          <h3 data-i18n="change_password">🔑 تغيير كلمة المرور</h3>
+          <div class="admin-toolbar">
+            <input type="password" id="oldPassword" data-i18n-placeholder="old_password" placeholder="كلمة المرور القديمة">
+            <input type="password" id="newPassword" placeholder="كلمة المرور الجديدة">
+            <button class="admin-btn add" id="changePwdBtn">🔒 تغيير</button>
+          </div>
+          <div id="pwdChangeMsg" style="margin-top:8px;font-size:13px;"></div>
+        </div>
+
+        <div class="admin-section">
+          <h3>📊 إحصائيات</h3>
+          <div class="admin-stats" id="adminStats">
+            <div class="stat-card"><div class="stat-value" id="statUsers">0</div><div class="stat-label">إجمالي المستخدمين</div></div>
+            <div class="stat-card"><div class="stat-value" id="statAdmins">0</div><div class="stat-label">المشرفين</div></div>
+            <div class="stat-card"><div class="stat-value" id="statRegular">0</div><div class="stat-label">المستخدمين</div></div>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h3>➕ إضافة مستخدم جديد</h3>
+          <div class="admin-toolbar">
+            <input type="email" id="adminNewEmail" placeholder="البريد الإلكتروني">
+            <input type="text" id="adminNewName" placeholder="الاسم">
+            <input type="password" id="adminNewPassword" placeholder="كلمة المرور">
+            <button class="admin-btn add" id="adminAddUserBtn">➕ إضافة</button>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h3>👥 المستخدمين</h3>
+          <table class="admin-users-table" id="adminUsersTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>البريد الإلكتروني</th>
+                <th>الاسم</th>
+                <th>الدور</th>
+                <th>الموديل</th>
+                <th>الحالة</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Settings Panel -->
+      <div class="admin-panel" id="settingsPanel">
+        <h2 data-i18n="settings_panel">⚙️ الإعدادات الشخصية</h2>
+        <p data-i18n="settings_desc">تعديل بيانات حسابك</p>
+        <div id="settingsMessages"></div>
+        <div class="admin-section">
+          <h3>👤 تعديل البيانات</h3>
+          <div class="admin-toolbar" style="flex-direction:column;gap:12px">
+            <input type="text" id="profileName" placeholder="الاسم الجديد" style="width:100%">
+            <input type="email" id="profileEmail" placeholder="البريد الإلكتروني الجديد" style="width:100%">
+            <button class="admin-btn add" id="saveProfileBtn" style="align-self:flex-start">💾 حفظ التغييرات</button>
+          </div>
+        </div>
+        <div class="admin-section">
+          <h3>🔑 تغيير كلمة المرور</h3>
+          <div class="admin-toolbar" style="flex-direction:column;gap:12px">
+            <input type="password" id="settingsOldPwd" placeholder="كلمة المرور القديمة" style="width:100%">
+            <input type="password" id="settingsNewPwd" placeholder="كلمة المرور الجديدة" style="width:100%">
+            <button class="admin-btn add" id="settingsChangePwdBtn" style="align-self:flex-start">🔒 تغيير</button>
+          </div>
+          <div id="settingsPwdMsg" style="margin-top:8px;font-size:13px;"></div>
+        </div>
+        <div class="admin-section">
+          <h3>🔄 الإصدار</h3>
+          <p style="font-size:13px;color:var(--text-muted);margin:5px 0">الموقع يحدث نفسه تلقائياً عند توفر نسخة جديدة</p>
+          <p style="font-size:12px;color:var(--text-muted)" id="appVersionDisplay">الإصدار: <span id="appVersionNum">4.2.0</span></p>
+        </div>
+      </div>
+
+      <!-- Chat Input -->
+      <div class="chat-input-area">
+        <div class="chat-input-wrapper">
+          <div class="file-upload-btn" id="fileUploadBtn" title="إرفاق ملف">
+            <label for="fileInput">📎</label>
+            <input type="file" id="fileInput" hidden accept=".py,.js,.ts,.html,.css,.json,.md,.txt,.xml,.yaml,.yml,.ini,.cfg,.conf,.sh,.bat,.ps1,.csv,.log,.sql,.rb,.php,.c,.cpp,.h,.java,.rs,.go,.doc,.docx,.pdf,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.rtf">
+          </div>
+          <textarea id="chatInput" placeholder="اكتب رسالتك هنا..." rows="1"></textarea>
+          <button class="send-btn" id="sendBtn">➤</button>
+        </div>
+        <div id="fileInfo" class="file-info" style="display:none">
+          <span id="fileName"></span>
+          <button id="removeFileBtn" class="file-remove-btn">✕</button>
+        </div>
+      </div>
+
+      <!-- Update notification -->
+      <div id="updateNotification" class="update-notification" style="display:none">
+        <span>📦 نسخة جديدة متاحة</span>
+        <button id="updateBtn">تحديث الآن</button>
+      </div>
+    </main>
+  </div>
+  <script>window.APP_VERSION = '{{ APP_VERSION }}';</script>
+  <script src="/static/js/main.js?v={{ APP_VERSION }}"></script>
+</body>
+</html>
